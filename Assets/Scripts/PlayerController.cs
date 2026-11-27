@@ -40,7 +40,7 @@ public class PlayerController : MonoBehaviour
     public void Die()
     {
         if (!InPlay) return;
-        if (!gameManager.IsGameStarted)
+        if (!gameManager.isGameStarted)
         {
             StopBall();
             TeleportTo(RespawnPosition);

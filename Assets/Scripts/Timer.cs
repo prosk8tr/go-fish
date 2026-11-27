@@ -10,10 +10,12 @@ public class Timer : MonoBehaviour
     Color defaultColour;
     public float turnRedBelow;
     public Material LowTimeMaterial;
+    private Material baseMaterial;
 
     void Awake()
     {
         defaultColour = timeText.color;
+        baseMaterial = timeText.GetComponent<Material>();
     }
     void Update()
     {
@@ -21,6 +23,7 @@ public class Timer : MonoBehaviour
         {   if(timeRemaining < turnRedBelow)
             {
                 timeText.color = new Color32(240, 33, 33, 255);
+                timeText.material = LowTimeMaterial;
             }
             if (timeRemaining > 0)
             {
@@ -41,6 +44,7 @@ public class Timer : MonoBehaviour
         isActive = false;
         timeRemaining = startTime;
         timeText.color = defaultColour;
+        timeText.material = baseMaterial;
         timeText.text = timeRemaining.ToString("0.00");
         timeText.gameObject.SetActive(true);
     }

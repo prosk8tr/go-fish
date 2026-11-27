@@ -2,14 +2,10 @@ using UnityEngine;
 
 public class MusicPlayer : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public AudioClip menuBGM;
+    public AudioClip[] gameBGM;
 
-    // Update is called once per frame
-    void Update()
+    public void PlayMenuMusic()
     {
         
     }

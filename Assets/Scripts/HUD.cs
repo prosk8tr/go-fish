@@ -35,6 +35,12 @@ public class HUD : MonoBehaviour
     private Color32 LowLivesColour = new Color32(240, 33, 33, 255);
     public Material LowLivesMaterial;
     public AudioClip highScoreSound;
+    private Material baseMaterial;
+
+    private void Start()
+    {
+        baseMaterial = livesText.GetComponent<Material>();
+    }
 
     public void UpdateFish(int fish, int fishFor1Up)
     {
@@ -45,6 +51,7 @@ public class HUD : MonoBehaviour
     {
         livesText.text = "x " + lives;
         livesText.color = lives <= 0 ? LowLivesColour : Color.white;
+        livesText.material = lives <= 0 ? LowLivesMaterial : baseMaterial; 
     }
 
     public void UpdateScore(int score)

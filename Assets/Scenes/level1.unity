@@ -1256,7 +1256,6 @@ GameObject:
   - component: {fileID: 85670948}
   - component: {fileID: 85670951}
   - component: {fileID: 85670950}
-  - component: {fileID: 85670949}
   m_Layer: 5
   m_Name: LivesCount
   m_TagString: Untagged
@@ -1283,45 +1282,6 @@ RectTransform:
   m_AnchoredPosition: {x: 180, y: -90}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &85670949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 85670947}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79c111fe7896cff46942cec1881dd018, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HUD
-  fishText: {fileID: 0}
-  livesText: {fileID: 0}
-  scoreText: {fileID: 0}
-  scorePanel: {fileID: 0}
-  stageClearText: {fileID: 0}
-  timeScoreText: {fileID: 0}
-  fishThisLevelText: {fileID: 0}
-  stageScoreText: {fileID: 0}
-  stageHighScoreText: {fileID: 0}
-  totalScoreText: {fileID: 0}
-  nextButton: {fileID: 0}
-  countdownText: {fileID: 0}
-  countdownMaterials: []
-  countdownColour: {r: 1, g: 1, b: 1, a: 1}
-  goColour: {r: 0, g: 1, b: 0, a: 1}
-  timeOutText: {fileID: 0}
-  retryText: {fileID: 0}
-  gameplayCamera: {fileID: 0}
-  aerialCamera: {fileID: 0}
-  fadeToBlackPanel: {fileID: 0}
-  previewSeconds: 5
-  fadeSeconds: 0.5
-  hudElements: []
-  stageTitle: {fileID: 0}
-  stageTitleScore: {fileID: 0}
-  LowLivesMaterial: {fileID: 0}
-  highScoreSound: {fileID: 0}
 --- !u!114 &85670950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4551,7 +4511,6 @@ GameObject:
   - component: {fileID: 528115357}
   - component: {fileID: 528115360}
   - component: {fileID: 528115359}
-  - component: {fileID: 528115358}
   m_Layer: 5
   m_Name: FishCount
   m_TagString: Untagged
@@ -4578,45 +4537,6 @@ RectTransform:
   m_AnchoredPosition: {x: 170, y: -80}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &528115358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 528115356}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79c111fe7896cff46942cec1881dd018, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HUD
-  fishText: {fileID: 0}
-  livesText: {fileID: 0}
-  scoreText: {fileID: 0}
-  scorePanel: {fileID: 0}
-  stageClearText: {fileID: 0}
-  timeScoreText: {fileID: 0}
-  fishThisLevelText: {fileID: 0}
-  stageScoreText: {fileID: 0}
-  stageHighScoreText: {fileID: 0}
-  totalScoreText: {fileID: 0}
-  nextButton: {fileID: 0}
-  countdownText: {fileID: 0}
-  countdownMaterials: []
-  countdownColour: {r: 1, g: 1, b: 1, a: 1}
-  goColour: {r: 0, g: 1, b: 0, a: 1}
-  timeOutText: {fileID: 0}
-  retryText: {fileID: 0}
-  gameplayCamera: {fileID: 0}
-  aerialCamera: {fileID: 0}
-  fadeToBlackPanel: {fileID: 0}
-  previewSeconds: 5
-  fadeSeconds: 0.5
-  hudElements: []
-  stageTitle: {fileID: 0}
-  stageTitleScore: {fileID: 0}
-  LowLivesMaterial: {fileID: 0}
-  highScoreSound: {fileID: 0}
 --- !u!114 &528115359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6231,6 +6151,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0abfd74ac3c10a4082e1629f4c0e514, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
+  menuBGM: {fileID: 0}
+  gameBGM: []
 --- !u!82 &687683652
 AudioSource:
   m_ObjectHideFlags: 0
