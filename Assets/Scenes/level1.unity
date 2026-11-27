@@ -13513,6 +13513,14 @@ PrefabInstance:
       propertyPath: cameraController
       value: 
       objectReference: {fileID: 1838511326}
+    - target: {fileID: 2222458821677873217, guid: d5bfa9d0a60ca4b4386dee01f3d34bc2, type: 3}
+      propertyPath: m_Mass
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222458821677873217, guid: d5bfa9d0a60ca4b4386dee01f3d34bc2, type: 3}
+      propertyPath: m_LinearDamping
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2560333858436440842, guid: d5bfa9d0a60ca4b4386dee01f3d34bc2, type: 3}
       propertyPath: particleSys
       value: 
