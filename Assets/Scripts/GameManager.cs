@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
     private bool hasWon = false;
     private bool isTimedOut = false; // player has run out of time
     private bool isGameOver = false; // the run is over (no lives left)
-    private bool isGameStarted = false;
+    public bool isGameStarted = false;
     PlayerController playerController;
     public int retryCountdownSeconds = 3;
     public float gameOverWait = 3f;
@@ -31,7 +31,6 @@ public class GameManager : MonoBehaviour
     int currentStage = 0;
     public GameObject mainMenuGUI;
     public Camera mainMenuCamera;
-    public bool IsGameStarted = false;
     public GameObject controlsGUI;
 
     private void Start()
