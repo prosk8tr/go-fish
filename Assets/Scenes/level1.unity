@@ -6433,8 +6433,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0abfd74ac3c10a4082e1629f4c0e514, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
-  menuBGM: {fileID: 8300000, guid: 75543b101017a7141925ed69c88bc27e, type: 3}
-  gameBGM: []
+  menuBGM: {fileID: 8300000, guid: 07272cec84a12e64a842ce826f838723, type: 3}
+  winBGM: {fileID: 0}
+  lossBGM: {fileID: 0}
+  gameBGM:
+  - {fileID: 8300000, guid: 75543b101017a7141925ed69c88bc27e, type: 3}
+  - {fileID: 8300000, guid: 97f3dbdd0fd87604e8c03326dea9e1c6, type: 3}
 --- !u!82 &687683652
 AudioSource:
   m_ObjectHideFlags: 0

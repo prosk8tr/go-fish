@@ -3,6 +3,8 @@ using UnityEngine;
 public class MusicPlayer : MonoBehaviour
 {
     public AudioClip menuBGM;
+    public AudioClip winBGM;
+    public AudioClip lossBGM;
     public AudioClip[] gameBGM;
     private AudioSource source;
 
@@ -15,6 +17,18 @@ public class MusicPlayer : MonoBehaviour
     public void PlayMenuMusic()
     {
         source.clip = menuBGM;
+        source.Play();
+    }
+
+    public void PlayWinMusic()
+    {
+        source.clip = winBGM;
+        source.Play();
+    }
+
+    public void PlayLossMusic()
+    {
+        source.clip = lossBGM;
         source.Play();
     }
 
