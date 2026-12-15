@@ -33,6 +33,7 @@ public class GameManager : MonoBehaviour
     public GameObject mainMenuGUI;
     public Camera mainMenuCamera;
     public GameObject controlsGUI;
+    public GameObject optionsGUI;
     public GameObject winGUI;
     public GameObject loseGUI;
     public MusicPlayer musicPlayer;
@@ -70,6 +71,18 @@ public class GameManager : MonoBehaviour
     public void ShowControls(bool visible)
     {
         controlsGUI.SetActive(visible);
+    }
+
+    public void ShowOptions()
+    {
+        HideMainMenu();
+        optionsGUI.SetActive(true);
+    }
+
+    public void CloseOptions()
+    {
+        optionsGUI.SetActive(false);
+        ShowMainMenu();
     }
 
     public void StartGame()
@@ -175,7 +188,6 @@ public class GameManager : MonoBehaviour
         musicPlayer.PlayLossMusic();
         currentStage = 0;
         bool isHighScore = HighScores.TrySetTotalHighScore(score);
-        // TODO: load the game over screen once it exists
     }
 
     void ShowWinScreen()

@@ -96,6 +96,7 @@ public class PlayerController : MonoBehaviour
         ballCollider.enabled = true;
         TeleportTo(RespawnPosition);
         StopBall();
+        ResetOrientation();
         gameManager.timer.ResetTimer();
         gameManager.timer.StartTimer();
     }
