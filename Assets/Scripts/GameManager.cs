@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -32,6 +33,10 @@ public class GameManager : MonoBehaviour
     public GameObject mainMenuGUI;
     public Camera mainMenuCamera;
     public GameObject controlsGUI;
+    public GameObject winGUI;
+    public GameObject loseGUI;
+    public MusicPlayer musicPlayer;
+    public bool OutOfLives => lives <= 0;
 
     private void Start()
     {
@@ -43,6 +48,7 @@ public class GameManager : MonoBehaviour
 
     public void ShowMainMenu()
     {
+        musicPlayer.PlayMenuMusic();
         gui.SetHudVisible(false);
         playerController.EnableControls();
         playerController.calcYaw.ResetYaw(mainMenuCamera.transform.eulerAngles.y);
@@ -68,6 +74,7 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        musicPlayer.PlayGameMusic();
         HideMainMenu();
         ShowControls(false);
         currentStage = 0;
@@ -134,8 +141,6 @@ public class GameManager : MonoBehaviour
             StartCoroutine(RetryRoutine());
     }
 
-    public bool OutOfLives => lives <= 0;
-
     public void GameOver()
     {
         isGameOver = true;
@@ -160,19 +165,33 @@ public class GameManager : MonoBehaviour
     {
         gui.ShowGameOver();
         yield return new WaitForSeconds(gameOverWait);
-        GoToGameOverScreen();
+        ShowGameOverScreen();
     }
 
-    void GoToGameOverScreen()
+    void ShowGameOverScreen()
     {
+        gui.SetHudVisible(false);
+        loseGUI.SetActive(true);
+        musicPlayer.PlayLossMusic();
         currentStage = 0;
         bool isHighScore = HighScores.TrySetTotalHighScore(score);
         // TODO: load the game over screen once it exists
-        Debug.Log("Game over");
+    }
+
+    void ShowWinScreen()
+    {
+        gui.SetHudVisible(false);
+        winGUI.SetActive(true);
+        musicPlayer.PlayWinMusic();
+        currentStage = 0;
+        bool isHighScore = HighScores.TrySetTotalHighScore(score);
+
     }
 
     void ResetStageProgress()
     {
+        timer.ResetTimer();
+        timer.StartTimer();
         timeScore = 0;
         fishThisLevel = 0;
         stageScore = 0;
@@ -215,6 +234,16 @@ public class GameManager : MonoBehaviour
     {
         stages[currentStage].gameObject.SetActive(false);
         currentStage++;
+        if (currentStage > stages.Length - 1)
+        {
+            if (OutOfLives)
+            {
+                ShowGameOverScreen();
+                return;
+            }
+            ShowWinScreen();
+            return;
+        }
         stages[currentStage].gameObject.SetActive(true);
         pickups = FindObjectsByType<Pickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         RespawnPickups();
