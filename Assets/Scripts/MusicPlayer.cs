@@ -13,7 +13,6 @@ public class MusicPlayer : MonoBehaviour
     private void Start()
     {
         source = GetComponent<AudioSource>();
-        source.volume = PlayerPrefs.GetFloat("VolumeKey", 1f);
     }
 
     public void PlayMenuMusic() => PlayMusic(menuBGM, MusicState.MENU);
@@ -28,6 +27,7 @@ public class MusicPlayer : MonoBehaviour
     private void PlayMusic(AudioClip track, MusicState newState)
     {
         source.clip = track;
+        state = newState;
         source.Play();
     }
 
@@ -44,11 +44,5 @@ public class MusicPlayer : MonoBehaviour
         {
             PlayRandom();
         }
-    }
-
-    public void SetVolume(float newVolume)
-    {
-        source.volume = Mathf.Clamp01(newVolume);
-        PlayerPrefs.SetFloat("MusicVolume", source.volume);
     }
 }

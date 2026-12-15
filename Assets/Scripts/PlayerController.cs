@@ -1,6 +1,4 @@
-using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -18,6 +16,7 @@ public class PlayerController : MonoBehaviour
     public RotatePlayerModel playerModel;
     public float dieWait = 1f;
     public float slowDownScale = 0.95f;
+    public Color hitColour;
     // Awake rather than Start, so setup still runs if movement is disabled before the first frame
     void Awake()
     {
@@ -51,6 +50,7 @@ public class PlayerController : MonoBehaviour
         ballCollider.enabled = false;
         StartCoroutine("RespawnPlayer");
     } 
+
     public void FreezeControls()
     {
         DisableMovement();
@@ -100,6 +100,7 @@ public class PlayerController : MonoBehaviour
         gameManager.timer.ResetTimer();
         gameManager.timer.StartTimer();
     }
+
     public void SlowDown()
     {
         rb.linearVelocity *= slowDownScale;

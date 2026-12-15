@@ -75,8 +75,9 @@ public class HUD : MonoBehaviour
         countdownText.gameObject.SetActive(false);
     }
 
-    public void ShowTimeOut()
+    public void ShowTimeOut(string message)
     {
+        timeOutText.text = message;
         timeOutText.gameObject.SetActive(true);
     }
 

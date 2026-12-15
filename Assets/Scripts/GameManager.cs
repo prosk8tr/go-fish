@@ -50,6 +50,7 @@ public class GameManager : MonoBehaviour
     public void ShowMainMenu()
     {
         musicPlayer.PlayMenuMusic();
+        controlsGUI.SetActive(false);
         gui.SetHudVisible(false);
         playerController.EnableControls();
         playerController.calcYaw.ResetYaw(mainMenuCamera.transform.eulerAngles.y);
@@ -75,14 +76,14 @@ public class GameManager : MonoBehaviour
 
     public void ShowOptions()
     {
-        HideMainMenu();
+        mainMenuGUI.SetActive(false);
         optionsGUI.SetActive(true);
     }
 
     public void CloseOptions()
     {
         optionsGUI.SetActive(false);
-        ShowMainMenu();
+        mainMenuGUI.SetActive(true);
     }
 
     public void StartGame()
@@ -146,7 +147,7 @@ public class GameManager : MonoBehaviour
     {
         playerController.FreezeControls();
         playerController.SlowDown();
-        gui.ShowTimeOut();
+        gui.ShowTimeOut("Time Out");
         LoseLife();
         if (OutOfLives)
             GameOver();
@@ -177,6 +178,7 @@ public class GameManager : MonoBehaviour
     IEnumerator GameOverRoutine()
     {
         gui.ShowGameOver();
+        gui.ShowTimeOut("Drop Out");
         yield return new WaitForSeconds(gameOverWait);
         ShowGameOverScreen();
     }
