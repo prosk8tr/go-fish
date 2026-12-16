@@ -163,11 +163,10 @@ public class GameManager : MonoBehaviour
     {
         playerController.FreezeControls();
         playerController.SlowDown();
-        audioSource.PlayOneShot(oopsSound);
         gui.ShowTimeOut("Time Out");
         LoseLife();
         if (OutOfLives)
-            GameOver(); // plays oopsSound itself, with the "Drop Out" message
+            GameOver();
         else
         {
             audioSource.PlayOneShot(oopsSound);
@@ -213,7 +212,7 @@ public class GameManager : MonoBehaviour
         loseGUI.SetActive(true);
         musicPlayer.PlayLossMusic();
         bool isHighScore = HighScores.TrySetTotalHighScore(score);
-        loseGUI.GetComponent<ShowScores>().ShowFinalScores(currentStage--, score, isHighScore);
+        loseGUI.GetComponent<ShowScores>().ShowFinalScores(currentStage - 1, score, isHighScore);
         currentStage = 0;
     }
 
@@ -224,7 +223,7 @@ public class GameManager : MonoBehaviour
         winGUI.SetActive(true);
         musicPlayer.PlayWinMusic();
         bool isHighScore = HighScores.TrySetTotalHighScore(score);
-        winGUI.GetComponent<ShowScores>().ShowFinalScores(currentStage, score, isHighScore);
+        winGUI.GetComponent<ShowScores>().ShowFinalScores(currentStage - 1, score, isHighScore);
         currentStage = 0;
 
     }
@@ -287,7 +286,7 @@ public class GameManager : MonoBehaviour
         BeginCurrentStage(playIntro);
     }
 
-    // Sets up the current stage without advancing, so a retry replays the same stage
+    // Set up the current stage without advancing
     void BeginCurrentStage(bool playIntro)
     {
         stages[currentStage].SetActive(true);

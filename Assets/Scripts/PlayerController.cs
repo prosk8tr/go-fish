@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -16,7 +17,7 @@ public class PlayerController : MonoBehaviour
     public RotatePlayerModel playerModel;
     public float dieWait = 1f;
     public float slowDownScale = 0.95f;
-    bool isDying;
+    public Boolean isDying = false;
 
     // Awake rather than Start, so setup still runs if movement is disabled before the first frame
     void Awake()
@@ -37,17 +38,17 @@ public class PlayerController : MonoBehaviour
 
     public void Die()
     {
+        if (isDying) return;
+        isDying = true;
+        ballCollider.enabled = false;
         if (!gameManager.isGameStarted)
         {
             StopBall();
             TeleportTo(RespawnPosition);
             return;
         }
-        if (isDying) return; // the death trigger can fire more than once; only handle the first
-        isDying = true;
         audioSource.PlayOneShot(dieSound);
         gameManager.timer.StopTimer();
-        ballCollider.enabled = false;
         StartCoroutine("RespawnPlayer");
     } 
 
@@ -87,7 +88,6 @@ public class PlayerController : MonoBehaviour
     IEnumerator RespawnPlayer()
     {
         yield return new WaitForSeconds(dieWait);
-        isDying = false;
         gameManager.LoseLife();
         ballCollider.enabled = true;
         if (gameManager.OutOfLives)
@@ -100,6 +100,7 @@ public class PlayerController : MonoBehaviour
         ResetOrientation();
         gameManager.timer.ResetTimer();
         gameManager.timer.StartTimer();
+        isDying = false;
     }
 
     public void SlowDown()
