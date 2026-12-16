@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -12,7 +11,7 @@ public class GameManager : MonoBehaviour
     int stageScore = 0;
     int score = 0;
     AudioSource audioSource;
-    public AudioClip pickupSound;
+    public AudioClip[] pickupSounds;
     public int lives = 3;
     public HUD gui;
     public int fishFor1Up;
@@ -38,6 +37,7 @@ public class GameManager : MonoBehaviour
     public GameObject loseGUI;
     public MusicPlayer musicPlayer;
     public bool OutOfLives => lives <= 0;
+    public AudioClip LifeUpSound;
 
     private void Start()
     {
@@ -49,9 +49,19 @@ public class GameManager : MonoBehaviour
 
     public void ShowMainMenu()
     {
+        isGameStarted = false;
+        currentStage = 0;
+        stages[currentStage].SetActive(true);
+        playerController.ResetToRespawn();
+        playerController.ResetOrientation();
         musicPlayer.PlayMenuMusic();
+        gui.scorePanel.SetActive(false);
         controlsGUI.SetActive(false);
+        winGUI.SetActive(false);
+        loseGUI.SetActive(false);
         gui.SetHudVisible(false);
+        gui.HideCountdown();
+        gui.HideTimeOut();
         playerController.EnableControls();
         playerController.calcYaw.ResetYaw(mainMenuCamera.transform.eulerAngles.y);
         playerController.calcYaw.frozen = true;
@@ -59,6 +69,8 @@ public class GameManager : MonoBehaviour
         gui.aerialCamera.enabled = false;
         mainMenuCamera.enabled = true;
         mainMenuGUI.SetActive(true);
+        winGUI.GetComponent<ShowScores>().ResetPanel();
+        loseGUI.GetComponent<ShowScores>().ResetPanel();
     }
 
     public void HideMainMenu()
@@ -119,9 +131,11 @@ public class GameManager : MonoBehaviour
             TimeOut();
         }
     }
+
     public void FishPickup()
     {
-        audioSource.PlayOneShot(pickupSound);
+        audioSource.clip = pickupSounds[UnityEngine.Random.Range(0, pickupSounds.Length)];
+        audioSource.Play();
         fish++;
 
         fishThisLevel++;
@@ -132,6 +146,7 @@ public class GameManager : MonoBehaviour
         if(fish >= fishFor1Up)
         {
             lives++;
+            audioSource.PlayOneShot(LifeUpSound);
             fish = 0; // Reset the counter -- collected fish already added to total score so nothing is lost
             gui.UpdateFish(fish, fishFor1Up);
             gui.UpdateLives(lives);
@@ -161,7 +176,6 @@ public class GameManager : MonoBehaviour
         timer.StopTimer();
         playerController.FreezeControls();
         StartCoroutine(GameOverRoutine());
-        currentStage = 0;
     }
 
     IEnumerator RetryRoutine()
@@ -180,25 +194,30 @@ public class GameManager : MonoBehaviour
         gui.ShowGameOver();
         gui.ShowTimeOut("Drop Out");
         yield return new WaitForSeconds(gameOverWait);
+        stages[currentStage].SetActive(false);
         ShowGameOverScreen();
     }
 
     void ShowGameOverScreen()
     {
+        isGameStarted = false;
         gui.SetHudVisible(false);
         loseGUI.SetActive(true);
         musicPlayer.PlayLossMusic();
-        currentStage = 0;
         bool isHighScore = HighScores.TrySetTotalHighScore(score);
+        loseGUI.GetComponent<ShowScores>().ShowFinalScores(currentStage--, score, isHighScore);
+        currentStage = 0;
     }
 
     void ShowWinScreen()
     {
+        isGameStarted = false;
         gui.SetHudVisible(false);
         winGUI.SetActive(true);
         musicPlayer.PlayWinMusic();
-        currentStage = 0;
         bool isHighScore = HighScores.TrySetTotalHighScore(score);
+        winGUI.GetComponent<ShowScores>().ShowFinalScores(currentStage, score, isHighScore);
+        currentStage = 0;
 
     }
 
@@ -237,7 +256,6 @@ public class GameManager : MonoBehaviour
     
     public void EndStage()
     {
-        
         CalcScore();
         bool isHighScore = HighScores.TrySetStageHighScore(currentStage, stageScore);
         gui.ShowStageClear(timeScore, fishThisLevel * fishValue, stageScore, score, isHighScore);
@@ -246,7 +264,7 @@ public class GameManager : MonoBehaviour
 
     public void StartStage(bool playIntro)
     {
-        stages[currentStage].gameObject.SetActive(false);
+        stages[currentStage].SetActive(false);
         currentStage++;
         if (currentStage > stages.Length - 1)
         {
@@ -258,10 +276,11 @@ public class GameManager : MonoBehaviour
             ShowWinScreen();
             return;
         }
-        stages[currentStage].gameObject.SetActive(true);
+        stages[currentStage].SetActive(true);
         pickups = FindObjectsByType<Pickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         RespawnPickups();
         gui.HideStageClear();
+        gui.HideCountdown();
         gui.HideTimeOut();
         timeScore = 0;
         fishThisLevel = 0;

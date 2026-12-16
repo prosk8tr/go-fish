@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
     public RotatePlayerModel playerModel;
     public float dieWait = 1f;
     public float slowDownScale = 0.95f;
-    public Color hitColour;
+
     // Awake rather than Start, so setup still runs if movement is disabled before the first frame
     void Awake()
     {
@@ -34,11 +34,8 @@ public class PlayerController : MonoBehaviour
         rb.AddForce(direction * movement * force, ForceMode.Acceleration);
     }
 
-    public bool InPlay => enabled;
-
     public void Die()
     {
-        if (!InPlay) return;
         if (!gameManager.isGameStarted)
         {
             StopBall();
@@ -88,12 +85,12 @@ public class PlayerController : MonoBehaviour
     {
         yield return new WaitForSeconds(dieWait);
         gameManager.LoseLife();
+        ballCollider.enabled = true;
         if (gameManager.OutOfLives)
         {
             gameManager.GameOver();
             yield break;
         }
-        ballCollider.enabled = true;
         TeleportTo(RespawnPosition);
         StopBall();
         ResetOrientation();
