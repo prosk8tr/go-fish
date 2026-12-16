@@ -167,13 +167,17 @@ public class GameManager : MonoBehaviour
         gui.ShowTimeOut("Time Out");
         LoseLife();
         if (OutOfLives)
-            GameOver();
+            GameOver(); // plays oopsSound itself, with the "Drop Out" message
         else
+        {
+            audioSource.PlayOneShot(oopsSound);
             StartCoroutine(RetryRoutine());
+        }
     }
 
     public void GameOver()
     {
+        if (isGameOver) return;
         isGameOver = true;
         timer.StopTimer();
         playerController.FreezeControls();
@@ -188,7 +192,7 @@ public class GameManager : MonoBehaviour
             yield return new WaitForSeconds(1f);
         }
         ResetStageProgress();
-        StartStage(false); // a retry skips the intro
+        BeginCurrentStage(false); // a retry replays the same stage and skips the intro
     }
 
     IEnumerator GameOverRoutine()
@@ -196,6 +200,7 @@ public class GameManager : MonoBehaviour
         audioSource.PlayOneShot(oopsSound);
         gui.ShowGameOver();
         gui.ShowTimeOut("Drop Out");
+        audioSource.PlayOneShot(oopsSound);
         yield return new WaitForSeconds(gameOverWait);
         stages[currentStage].SetActive(false);
         ShowGameOverScreen();
@@ -279,6 +284,12 @@ public class GameManager : MonoBehaviour
             ShowWinScreen();
             return;
         }
+        BeginCurrentStage(playIntro);
+    }
+
+    // Sets up the current stage without advancing, so a retry replays the same stage
+    void BeginCurrentStage(bool playIntro)
+    {
         stages[currentStage].SetActive(true);
         pickups = FindObjectsByType<Pickup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         RespawnPickups();
