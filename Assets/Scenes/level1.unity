@@ -21015,6 +21015,10 @@ PrefabInstance:
       value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 2922752153131064889, guid: d5bfa9d0a60ca4b4386dee01f3d34bc2, type: 3}
+      propertyPath: oopsSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 29bb6e9318257dc48a7269367b61cd6f, type: 3}
+    - target: {fileID: 2922752153131064889, guid: d5bfa9d0a60ca4b4386dee01f3d34bc2, type: 3}
       propertyPath: fishFor1Up
       value: 20
       objectReference: {fileID: 0}
@@ -21042,6 +21046,10 @@ PrefabInstance:
       propertyPath: controlsGUI
       value: 
       objectReference: {fileID: 99583156}
+    - target: {fileID: 2922752153131064889, guid: d5bfa9d0a60ca4b4386dee01f3d34bc2, type: 3}
+      propertyPath: lifeUpSound
+      value: 
+      objectReference: {fileID: 8300000, guid: e9a47098af550074ca751c6474a55f63, type: 3}
     - target: {fileID: 2922752153131064889, guid: d5bfa9d0a60ca4b4386dee01f3d34bc2, type: 3}
       propertyPath: mainMenuGUI
       value: 

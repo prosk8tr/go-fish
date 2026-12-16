@@ -37,7 +37,8 @@ public class GameManager : MonoBehaviour
     public GameObject loseGUI;
     public MusicPlayer musicPlayer;
     public bool OutOfLives => lives <= 0;
-    public AudioClip LifeUpSound;
+    public AudioClip lifeUpSound;
+    public AudioClip oopsSound;
 
     private void Start()
     {
@@ -146,7 +147,7 @@ public class GameManager : MonoBehaviour
         if(fish >= fishFor1Up)
         {
             lives++;
-            audioSource.PlayOneShot(LifeUpSound);
+            audioSource.PlayOneShot(lifeUpSound);
             fish = 0; // Reset the counter -- collected fish already added to total score so nothing is lost
             gui.UpdateFish(fish, fishFor1Up);
             gui.UpdateLives(lives);
@@ -162,6 +163,7 @@ public class GameManager : MonoBehaviour
     {
         playerController.FreezeControls();
         playerController.SlowDown();
+        audioSource.PlayOneShot(oopsSound);
         gui.ShowTimeOut("Time Out");
         LoseLife();
         if (OutOfLives)
@@ -191,6 +193,7 @@ public class GameManager : MonoBehaviour
 
     IEnumerator GameOverRoutine()
     {
+        audioSource.PlayOneShot(oopsSound);
         gui.ShowGameOver();
         gui.ShowTimeOut("Drop Out");
         yield return new WaitForSeconds(gameOverWait);
