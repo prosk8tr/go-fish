@@ -1,5 +1,4 @@
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 public class ArrowBounce : MonoBehaviour { 
     public float speed = 5f;
