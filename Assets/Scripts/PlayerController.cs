@@ -45,6 +45,8 @@ public class PlayerController : MonoBehaviour
         {
             StopBall();
             TeleportTo(RespawnPosition);
+            ballCollider.enabled = true;
+            isDying = false;
             return;
         }
         audioSource.PlayOneShot(dieSound);
